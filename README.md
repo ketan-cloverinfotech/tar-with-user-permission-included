@@ -29,3 +29,31 @@ tar -xpf "$OUT" \
   -C "$DEST"
 
 ```
+*************************************************
+## Tar with specific file
+```
+sudo tar \
+  --create \
+  --file /tmp/dc1_backup_$(date +%F).tar \
+  --preserve-permissions \
+  --acls \
+  --xattrs --xattrs-include='*' \
+  --selinux \
+  --numeric-owner \
+  docker-compose.yaml rsync.sh scripts volumes
+```
+
+## exact tar
+```
+sudo tar \
+  --extract \
+  --file /tmp/dc1_backup_2026-01-26.tar \
+  --preserve-permissions \
+  --same-owner \
+  --acls \
+  --xattrs --xattrs-include='*' \
+  --selinux \
+  -C /root
+```
+  extract in root directory
+```
